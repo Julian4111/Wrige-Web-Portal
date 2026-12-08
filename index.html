@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#05070D">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Indium">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>Indium</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Martian+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="s.css">
+</head>
+<body>
+<main id="stage" aria-label="Vorschau"></main>
+<header class="top">
+<div class="brand glass" aria-label="Indium">
+<span class="tile"><b>49</b><i>In</i></span>
+<span class="brand-text"><strong>Indium</strong><small id="status">Schrift wird geladen …</small></span>
+</div>
+<nav class="tabs glass" role="tablist">
+<a href="#schreiben" role="tab" data-view="schreiben"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4Z"/><path d="m13.5 6.5 4 4"/></svg><span>Schreiben</span></a>
+<a href="#dokumente" role="tab" data-view="dokumente"><svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/><path d="M10 13h6M10 17h4"/></svg><span>Dokumente</span></a>
+<a href="#schrift" role="tab" data-view="schrift"><svg viewBox="0 0 24 24"><path d="M5 19 10 5h1l5 14"/><path d="M7 14h7"/><path d="M17 19c1.5-1 2-2.5 2-4"/></svg><span>Schrift</span></a>
+</nav>
+</header>
+<aside class="panel glass-thick" id="view-schreiben" data-panel="schreiben">
+<div class="panel-head">
+<input id="title" class="title-input" value="Notiz" aria-label="Titel" spellcheck="false">
+<p class="sub" id="job-note" hidden></p>
+</div>
+<div class="field">
+<div class="toolbar" id="toolbar" aria-label="Markierungen">
+<button data-wrap="rot" class="dot" style="--c:#F33E3E" title="Rot"></button>
+<button data-wrap="gruen" class="dot" style="--c:#4BC64E" title="Grün"></button>
+<button data-wrap="blau" class="dot" style="--c:#305BB0" title="Blau"></button>
+<button data-wrap="lila" class="dot" style="--c:#6E44A3" title="Lila"></button>
+<button data-wrap="orange" class="dot" style="--c:#D6711D" title="Orange"></button>
+<span class="sep"></span>
+<button data-wrap="u" class="tb" title="Unterstreichen"><u>U</u></button>
+<button data-wrap="uu" class="tb" title="Doppelt unterstreichen"><u style="text-decoration-style:double">U</u></button>
+<button data-ins="\frac{}{}" class="tb mono" title="Bruch">a/b</button>
+<button data-ins="^{}" class="tb mono" title="Hochgestellt">x²</button>
+<button data-ins="_{}" class="tb mono" title="Tiefgestellt">x₁</button>
+<button data-ins="&" class="tb mono" title="Ausrichten">&amp;</button>
+</div>
+<textarea id="text" rows="9" spellcheck="false" aria-label="Text"></textarea>
+<p class="missing" id="missing" hidden></p>
+</div>
+<div class="row">
+<span class="label">Schrift</span>
+<div class="seg" id="seg-mode"><button data-v="schoen">Schön</button><button data-v="normal">Normal</button></div>
+</div>
+<div class="row">
+<span class="label">Papier</span>
+<div class="seg" id="seg-paper"><button data-v="beige">Beige</button><button data-v="dunkel">Dunkel</button><button data-v="transparent">Ohne</button></div>
+</div>
+<div class="row">
+<span class="label">Stift</span>
+<input type="range" id="pen" min="1.2" max="2.6" step="0.02">
+<span class="readout" id="pen-out">1,82</span>
+<button class="round" id="reroll" title="Neu würfeln" aria-label="Neu würfeln"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></button>
+</div>
+<div class="actions">
+<button class="primary" id="btn-gn"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>Goodnotes-Datei</button>
+<div class="secondary">
+<button id="btn-pdf">PDF</button><button id="btn-png">PNG</button><button id="btn-svg">SVG</button>
+</div>
+<p class="foot" id="export-note">Öffnet die Datei, dann über Teilen an Goodnotes geben.</p>
+</div>
+</aside>
+<aside class="panel glass-thick" id="view-dokumente" data-panel="dokumente" hidden>
+<div class="panel-head docs-head">
+<div><h1>Dokumente</h1><p class="sub" id="docs-sub">Alles, was du hier erzeugst, bleibt gespeichert.</p></div>
+<button class="round" id="doc-new" title="Neues Dokument" aria-label="Neues Dokument"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+</div>
+<input type="search" id="doc-search" class="search" placeholder="Suchen" aria-label="Dokumente durchsuchen">
+<section class="docs-sec"><h3>Von Claude <span id="n-claude"></span></h3><ul class="doclist" id="docs-claude"></ul></section>
+<section class="docs-sec"><h3>Eigene <span id="n-own"></span></h3><ul class="doclist" id="docs-own"></ul></section>
+</aside>
+<aside class="panel glass-thick wide" id="view-schrift" data-panel="schrift" hidden>
+<div class="panel-head">
+<h1>Deine Schrift</h1>
+<p class="sub" id="font-sub">Tippe ein Zeichen an, um es zu schreiben oder Varianten zu prüfen.</p>
+</div>
+<div class="row">
+<span class="label">Modus</span>
+<div class="seg" id="seg-cmode"><button data-v="schoen">Schön</button><button data-v="normal">Normal</button></div>
+</div>
+<div id="charset"></div>
+<section class="card" id="sync">
+<h2>Sichern und laden</h2>
+<p class="foot">Die Schrift liegt in diesem Browser. Gesichert wird sie verschlüsselt im eigenen GitHub-Repo, nur mit deinem Passwort lesbar.</p>
+<label class="lab">Passwort<input type="password" id="pass" autocomplete="current-password"></label>
+<label class="lab">GitHub-Token <span class="hint">(nur zum Sichern)</span><input type="password" id="token" autocomplete="off" placeholder="github_pat_…"></label>
+<label class="lab">Repo<input id="repo" spellcheck="false"></label>
+<div class="btns">
+<button id="gh-load">Aus GitHub laden</button>
+<button id="gh-save">In GitHub sichern</button>
+</div>
+<div class="btns">
+<label class="filebtn">Datei laden<input type="file" id="file-in" accept=".json,.indium,application/json"></label>
+<button id="file-out">Als Datei sichern</button>
+</div>
+<p class="foot" id="sync-note"></p>
+</section>
+</aside>
+<div class="sheet-back" id="cap-back" hidden></div>
+<section class="sheet glass-thick" id="cap" hidden aria-modal="true" role="dialog" aria-labelledby="cap-title">
+<div class="grip"></div>
+<div class="cap-head">
+<div class="cap-char" id="cap-title">a</div>
+<div>
+<strong id="cap-name">Kleines a</strong>
+<p class="sub" id="cap-sub">Schreib das Zeichen in jedes Feld, auf die blaue Linie.</p>
+</div>
+<button class="round" id="cap-close" aria-label="Schließen"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+</div>
+<div class="variants" id="cap-variants" aria-label="Gespeicherte Varianten"></div>
+<div class="pad-wrap"><canvas id="pad"></canvas></div>
+<div class="cap-actions">
+<button id="cap-undo">Rückgängig</button>
+<button id="cap-clear">Leeren</button>
+<label class="check"><input type="checkbox" id="cap-replace"> Alte Varianten ersetzen</label>
+<span class="grow"></span>
+<button class="primary small" id="cap-save">Speichern</button>
+<button class="ghost" id="cap-next">Weiter ›</button>
+</div>
+</section>
+<div class="toast glass" id="toast" role="status" hidden></div>
+<script type="module" src="a.js"></script>
+</body>
+</html>
